@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+.box {
+  max-width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 5px;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+#studentsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#studentsList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.delete-btn {
+  color: red;
+  cursor: pointer;
+}
