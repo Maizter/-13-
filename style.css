@@ -1,46 +1,152 @@
+/* רקע כללי */
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f2f2;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* קופסה מרכזית */
 .box {
-  max-width: 400px;
-  margin: 40px auto;
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 20px 18px 22px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.4s ease-out;
 }
 
+/* כותרת */
+.box h1 {
+  text-align: center;
+  margin: 0 0 15px;
+  font-size: 1.5rem;
+  color: #111827;
+}
+
+/* שורות אינפוט/כפתור */
 .row {
   display: flex;
-  gap: 5px;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
+/* אינפוטים */
 input {
   flex: 1;
-  padding: 5px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border 0.2s, box-shadow 0.2s, transform 0.1s;
 }
 
+input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  transform: translateY(-1px);
+}
+
+/* כפתורים */
 button {
-  padding: 5px 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
   cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.15s;
+  white-space: nowrap;
 }
 
+button:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+/* רשימת תלמידים */
 #studentsList {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 12px 0 0;
+  max-height: 260px;
+  overflow-y: auto;
 }
 
+/* כל תלמיד */
 #studentsList li {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px solid #ddd;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
 }
 
+#studentsList li:hover {
+  background: #eef2ff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(148, 163, 184, 0.3);
+}
+
+/* כפתור מחיקה */
 .delete-btn {
-  color: red;
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(248, 250, 252, 0.8);
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* אנימציה קטנה לקופסה */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* רספונסיבי למובייל */
+@media (max-width: 480px) {
+  .box {
+    margin: 20px;
+    padding: 16px 14px 18px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
 }
